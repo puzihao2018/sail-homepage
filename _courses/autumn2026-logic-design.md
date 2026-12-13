@@ -38,13 +38,13 @@ Working through these materials, students will practise how to:
 
 Tutorial links include answers to the example questions.
 
-| Week    | Lecture date     | Topic                                                                                   | Slides                                                                      | Tutorials        |
-| ------- | ---------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------- |
-| Week 6  | 11 November 2026 | Sequential logic: latches, memory and synchronous design                                | [Lecture 6]({{ '/assets/slides/lod26/lecture/Lecture%206%20-%20Haiyu.pdf'   | relative_url }}) |
-| Week 7  | 18 November 2026 | Overview of finite state machines, flip-flops, FPGAs and hardware description languages | [Lecture 7]({{ '/assets/slides/lod26/lecture/Lecture%207%20-%20Haiyu.pdf'   | relative_url }}) |
-| Week 8  | 25 November 2026 | Finite state machines and hardware description languages                                | [Lecture 8]({{ '/assets/slides/lod26/lecture/Lecture%208%20-%20Haiyu.pdf'   | relative_url }}) |
-| Week 9  | 2 December 2026  | Verilog for finite state machines and circuit timing                                    | [Lecture 9]({{ '/assets/slides/lod26/lecture/Lecture%209%20-%20Haiyu.pdf'   | relative_url }}) |
-| Week 10 | 9 December 2026  | Verification: circuit functionality and timing                                          | [Lecture 10]({{ '/assets/slides/lod26/lecture/Lecture%2010%20-%20Haiyu.pdf' | relative_url }}) |
+| Week | Lecture date | Topic | Slides | Tutorials |
+| --- | --- | --- | --- | --- |
+| Week 6 | 11 November 2026 | Sequential logic: latches, memory and synchronous design | [Lecture 6](/assets/slides/lod26/lecture/Lecture%206%20-%20Haiyu.pdf) | [Tutorial 6 with answers](/assets/slides/lod26/tutorial/Example%20Questions%20-%20Week%206%20-%20Answer.pdf) |
+| Week 7 | 18 November 2026 | Overview of finite state machines, flip-flops, FPGAs and hardware description languages | [Lecture 7](/assets/slides/lod26/lecture/Lecture%207%20-%20Haiyu.pdf) | [Tutorial 7 with answers](/assets/slides/lod26/tutorial/Example%20Questions%20-%20Week%207%20-%20Answer.pdf) |
+| Week 8 | 25 November 2026 | Finite state machines and hardware description languages | [Lecture 8](/assets/slides/lod26/lecture/Lecture%208%20-%20Haiyu.pdf) | [Tutorial 8 with answers](/assets/slides/lod26/tutorial/Example%20Questions%20-%20Week%208%20-%20Answer.pdf) |
+| Week 9 | 2 December 2026 | Verilog for finite state machines and circuit timing | [Lecture 9](/assets/slides/lod26/lecture/Lecture%209%20-%20Haiyu.pdf) | [Tutorial 9 with answers](/assets/slides/lod26/tutorial/Example%20Questions%20-%20Week%209%20-%20answer.pdf) |
+| Week 10 | 9 December 2026 | Verification: circuit functionality and timing | [Lecture 10](/assets/slides/lod26/lecture/Lecture%2010%20-%20Haiyu.pdf) | [Tutorial 10 with answers](/assets/slides/lod26/tutorial/Example%20Questions%20-%20Week%2010%20-%20answer.pdf) |
 
 ---
 
@@ -52,11 +52,11 @@ Tutorial links include answers to the example questions.
 
 The labs use **Vivado** and the **Basys 3 FPGA board** to turn logic designs into working hardware. Begin with the installation and board setup guide, then work through the Blinky demonstration before starting the coursework.
 
-| Component  | Topic                                              | Materials                                                                                    | Recording                                                                                          |
-| ---------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Setup      | Installing Vivado and setting up the Basys 3 board | [Installation and setup guide]({{ '/assets/slides/lod26/lab/1.VIVADO_BASYS_Install_2026.pdf' | relative_url }})                                                                                   |
-| Demo       | Creating and programming an LED blinker            | [Blinky demonstration]({{ '/assets/slides/lod26/lab/2.Blinky_Demo.pdf'                       | relative_url }})                                                                                   |
-| Coursework | The Digital Dungeon                                | [Coursework slides]({{ '/assets/slides/lod26/lab/3.LOD_CW3_2026_Intro.pdf'                   | relative_url }}) · [Student template (ZIP)]({{ '/assets/slides/lod26/lab/LOD_CW3_student_tmp.zip' |
+| Component | Topic | Materials | Recording |
+| --- | --- | --- | --- |
+| Setup | Installing Vivado and setting up the Basys 3 board | [Installation and setup guide](/assets/slides/lod26/lab/1.VIVADO_BASYS_Install_2026.pdf) | — |
+| Demo | Creating and programming an LED blinker | [Blinky demonstration](/assets/slides/lod26/lab/2.Blinky_Demo.pdf) | [Blinky demo](https://youtu.be/4wMddOFMyBE) |
+| Coursework | The Digital Dungeon | [Coursework slides](/assets/slides/lod26/lab/3.LOD_CW3_2026_Intro.pdf) · [Student template (ZIP)](/assets/slides/lod26/lab/LOD_CW3_student_tmp.zip) | [Coursework walkthrough](https://youtu.be/ZO-RXPO-MEY) |
 
 ## Lab Recordings
 
