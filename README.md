@@ -17,13 +17,25 @@ It uses only plugins whitelisted by GitHub Pages (via the `github-pages` gem).
 - Create a `CNAME` record in your DNS pointing to `<user>.github.io` or the project URL GitHub provides.
 
 ## Local preview (optional)
-If you want to run the site locally:
+Use Ruby 3.3, matching the GitHub Actions build. On Ubuntu/Debian with
+system-installed Ruby, install the development packages needed to compile native
+gems:
 ```bash
-# Install Ruby (3.x recommended) and Bundler, then:
+sudo apt-get install ruby-dev build-essential libssl-dev zlib1g-dev
+```
+The Ruby development package must match your Ruby version (for example,
+`ruby3.3-dev` for Ruby 3.3). An error such as `mkmf.rb can't find header files for
+ruby` means this package is missing.
+
+With Ruby and Bundler installed, run these commands from the project directory:
+```bash
+bundle config set --local path vendor/bundle
 bundle install
 bundle exec jekyll serve
 # Visit http://127.0.0.1:4000
 ```
+Gems are installed into the project's ignored `vendor/bundle` directory, so
+`bundle install` does not need `sudo`.
 
 ## Content you’ll likely edit
 - `index.md` – landing page
