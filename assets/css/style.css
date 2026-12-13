@@ -1769,6 +1769,14 @@ h1 {
 
 /* Free-form body */
 .course-content { line-height: 1.7; }
+.course-content .course-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin: 1rem 0 2rem;
+}
 .course-content hr {
   border: none;
   border-top: 1px solid var(--border);
