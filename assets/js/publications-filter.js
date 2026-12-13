@@ -12,45 +12,47 @@
   const yearHeaders = Array.from(document.querySelectorAll(".pub-year"));
   const yearLists = Array.from(document.querySelectorAll(".pub-list"));
 
-  const state = { query: "", sort: "newest", keywords: new Set() };
+  const state = { query: "", sort: "newest", keywords: new Set(), venues: new Set() };
 
-  /* ===== Mobile topics toggle ===== */
-  const topicToggle = document.getElementById("pub-topic-toggle");
-  const keywordRow = document.querySelector(".pub-keyword-row");
+  /* ===== Filter section toggles ===== */
+  function setupFilterToggle(toggleId, rowSelector) {
+    const toggle = document.getElementById(toggleId);
+    const row = document.querySelector(rowSelector);
+    if (!toggle || !row) return;
 
-  if (topicToggle && keywordRow) {
     // Desktop: start expanded; mobile: start collapsed
-    if (window.innerWidth > 768) {
-      keywordRow.classList.add("expanded");
-      topicToggle.setAttribute("aria-expanded", "true");
-    } else {
-      keywordRow.classList.remove("expanded");
-      topicToggle.setAttribute("aria-expanded", "false");
+    function setExpanded(expanded) {
+      row.classList.toggle("expanded", expanded);
+      row.inert = !expanded;
+      toggle.setAttribute("aria-expanded", String(expanded));
     }
+    setExpanded(window.innerWidth > 768);
 
-    topicToggle.addEventListener("click", () => {
-      const expanded = topicToggle.getAttribute("aria-expanded") === "true";
-      topicToggle.setAttribute("aria-expanded", String(!expanded));
-      keywordRow.classList.toggle("expanded", !expanded);
+    toggle.addEventListener("click", () => {
+      setExpanded(toggle.getAttribute("aria-expanded") !== "true");
     });
   }
+  setupFilterToggle("pub-topic-toggle", ".pub-keyword-row");
+  setupFilterToggle("pub-venue-toggle", ".pub-venue-row");
 
-  /* ===== Keyword chips ===== */
+  /* ===== Keyword and venue chips ===== */
 
   const keywordChips = Array.from(document.querySelectorAll(".pub-keyword-chip"));
-  keywordChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const kw = chip.dataset.keyword;
-      if (state.keywords.has(kw)) {
-        state.keywords.delete(kw);
-        chip.classList.remove("active");
-      } else {
-        state.keywords.add(kw);
-        chip.classList.add("active");
-      }
-      apply();
+  const venueChips = Array.from(document.querySelectorAll(".pub-venue-chip"));
+  function setupChips(chips, selected, dataKey) {
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const value = chip.dataset[dataKey];
+        if (selected.has(value)) selected.delete(value);
+        else selected.add(value);
+        chip.classList.toggle("active", selected.has(value));
+        chip.setAttribute("aria-pressed", String(selected.has(value)));
+        apply();
+      });
     });
-  });
+  }
+  setupChips(keywordChips, state.keywords, "keyword");
+  setupChips(venueChips, state.venues, "venue");
 
   /* ===== Search & Sort ===== */
 
@@ -69,16 +71,24 @@
   });
 
   clearBtn.addEventListener("click", () => {
+    clearTimeout(searchTimer);
     state.query = "";
     state.sort = "newest";
     state.keywords.clear();
+    state.venues.clear();
     searchInput.value = "";
     sortSelect.value = "newest";
-    keywordChips.forEach((c) => c.classList.remove("active"));
+    [...keywordChips, ...venueChips].forEach((chip) => {
+      chip.classList.remove("active");
+      chip.setAttribute("aria-pressed", "false");
+    });
     apply();
   });
 
   function matches(item) {
+    // Venue filter: item may belong to ANY selected venue, across all years.
+    if (state.venues.size && !state.venues.has(item.dataset.venue)) return false;
+
     // Keyword filter: item must have ALL selected keywords
     if (state.keywords.size) {
       const itemKw = (item.dataset.keywords || "").split(",");
@@ -92,6 +102,7 @@
         item.dataset.title + " " +
         item.dataset.authors + " " +
         item.dataset.venue + " " +
+        item.dataset.venueFull + " " +
         item.dataset.year + " " +
         item.dataset.type + " " +
         (item.dataset.keywords || "").replace(/,/g, " ")
