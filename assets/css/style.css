@@ -1694,6 +1694,8 @@ h1 {
   background: #fff7e0; border: 1px solid #f0d48a; color: #6b4e00;
   font-size: 0.9rem; font-weight: 600;
 }
+.course-card-awards { margin: 0 0 0.75rem; }
+.course-card-awards .course-award { font-size: 0.8rem; padding: 0.25rem 0.7rem; }
 
 .course-section {
   margin-top: 2.5rem;
